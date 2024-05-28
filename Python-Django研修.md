@@ -1,5 +1,5 @@
 # 研修目的
-Python, DjangoのWebアプリを実際に作成することと
+Python, DjangoのWebアプリを実際に作成することと  
 その過程において調査、学習、問題解決に取り組む力を養う。
 
 # 目標
@@ -14,4 +14,5 @@ https://github.com/k-arakawa-forspec/django_x
 
 # replit （リプリット）
 https://replit.com/
+
 開発環境、開発実行環境
