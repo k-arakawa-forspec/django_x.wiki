@@ -12,7 +12,7 @@ X（旧twitter）もどきの作成。
 ## fork
 https://github.com/k-arakawa-forspec/django_x
 
-# replit （リプリット）
+# Replit （リプリット）
 https://replit.com/
 
 開発環境、開発実行環境
