@@ -51,6 +51,32 @@ CREATE INDEX "posts_post_user_id_a4f40dc7" ON "posts_post" ("user_id");
 
 ### Sample
 ```
-> select * from accounts_user;
+> select * from posts_post;
+1|テスト
+です|2024-05-29 16:00:01.314387|2024-05-29 16:00:01.314451|2
+2|Django実装なう|2024-05-31 15:48:05.712864|2024-05-31 15:48:05.712897|2
 ```
 
+### .headers, .mode
+sqlite3のデフォルトのselectだと結果セットにカラム名が表示されず
+列も揃っておらず視認しづらいが、設定をすれば多少マシになる。
+
+```
+# .headers on
+sqlite> .headers on
+sqlite> select * from posts_post;
+id|content|created_at|updated_at|user_id
+1|テスト
+です|2024-05-29 16:00:01.314387|2024-05-29 16:00:01.314451|2
+2|Django実装なう|2024-05-31 15:48:05.712864|2024-05-31 15:48:05.712897|2
+
+# .mode column
+sqlite> .mode column 
+sqlite> select * from posts_post;
+id  content            created_at                  updated_at                  user_id
+--  -----------------  --------------------------  --------------------------  -------
+1   テスト                2024-05-29 16:00:01.314387  2024-05-29 16:00:01.314451  2      
+    です                                                                                
+
+2   Django実装なう         2024-05-31 15:48:05.712864  2024-05-31 15:48:05.712897  2      
+```
