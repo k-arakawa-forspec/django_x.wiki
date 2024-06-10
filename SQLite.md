@@ -85,37 +85,10 @@ id  content            created_at                  updated_at                  u
 
 これらはsqlite3のログインセッション内でしか有効でない。
 
-常に設定を有効化したい場合は `~/.sqliterc` に記述する。
+~~常に設定を有効化したい場合は `~/.sqliterc` に記述する。~~  
+`~/*` にファイルを作成してもReplit再読み込み時には消失しているため意味がなかった...
 
 ```
 # Shellウィンドウ内（sqlite3にログインしていない状態）で実行
 $ echo -e ".mode column\n.headers on" > ~/.sqliterc
-```
-
-### Sample
-```
-~/djangox$ echo -e ".mode column\n.headers on" > ~/.sqliterc
-
-~/djangox$ cat ~/.sqliterc 
-.mode column
-.headers on
-
-~/djangox$ sqlite3 db.sqlite3 
--- Loading resources from /home/runner/.sqliterc
-SQLite version 3.43.2 2023-10-10 12:14:04
-Enter ".help" for usage hints.
-
-sqlite> .show
-        echo: off
-         eqp: off
-     explain: auto
-     headers: on
-        mode: column --wrap 60 --wordwrap off --noquote
-   nullvalue: ""
-      output: stdout
-colseparator: "|"
-rowseparator: "\n"
-       stats: off
-       width: 
-    filename: db.sqlite3
 ```
