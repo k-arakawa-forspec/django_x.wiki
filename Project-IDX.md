@@ -1,6 +1,6 @@
 # 背景
 [Replit](https://replit.com/pricing) がいつの間にか Starter（Free）プランに  
-1200 minutes/month の Development Time 制限を課していた（2024年8月あたり？）。
+1200 minutes/month の Development Time 制限を課していた（2024年8月あたり？）。  
 圧倒的不足というわけではないがブラウザ開きっぱだけでも消費する場合は枯渇する可能性が。
 
 ※筆者は "You've used up all your Development time"
