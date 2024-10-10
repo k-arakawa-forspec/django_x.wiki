@@ -35,6 +35,23 @@ IDEっぽいレイアウト、というよりVSCodeライクなレイアウト�
 
 ![projectidx_workspace](https://github.com/user-attachments/assets/6be76af7-20d4-42fa-a28d-1108a518cce3)
 
+## もしプレビューウィンドウにログインフォームではなくエラーメッセージなどが出力される場合
+importしたときのmainブランチの状態によってはProject IDX用の設定が含まれていない可能性があり
+WEBアプリの起動に至らない場合がある。  
+その場合は
+
+1. 下記2つのファイルを作成する。
+
+- https://github.com/k-arakawa-forspec/django_x/blob/feature/project_idx/.idx/dev.nix
+- https://github.com/k-arakawa-forspec/django_x/blob/feature/project_idx/requirements.txt
+
+2. Terminal ( Ctrl + ` ) を立ち上げて下記コマンドを実行。
+```
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 ## Django db migrate
 
 Terminal ( Ctrl + ` ) を立ち上げて migrate を実行。
