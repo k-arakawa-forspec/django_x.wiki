@@ -66,7 +66,7 @@ python manage.py migrate
 ```
 
 ## サーバログ
-OUTPUT Viewで右上のプルダウンから "IDX" を選択するとサーバログっぽいものが表示される？
+OUTPUT Viewで右上のプルダウンから "IDX" を選択するとサーバログっぽいものが表示される？  
 ところどころ "Error" と出力されているのが気になるが・・・。
 
 ![output](https://github.com/user-attachments/assets/6feeb867-d2e8-4e04-bffe-d1c97fd801f0)
