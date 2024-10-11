@@ -15,6 +15,11 @@ https://idx.dev/
 Google製のクラウドベースIDE。  
 2024年5月（オープンベータ）～ 
 
+## ワークスペース数
+https://developers.google.com/idx/guides/troubleshooting?hl=ja#workspace-limits
+
+>IDX のワークスペースは 1 ユーザーにつき 1 つに制限されています。すでに [Google デベロッパー プロフィール](https://developers.google.com/profile/help/overview?hl=ja) 最大 5 つのワークスペースを作成できますGoogle デベロッパー プロフィールを直接作成するには ワークスペースの上限に達したら、[設定を完了] をクリックします。 テンプレート ダッシュボードの通知から選択できます。
+
 # Project IDX での構築
 
 ## 前提
@@ -60,4 +65,11 @@ Terminal ( Ctrl + ` ) を立ち上げて migrate を実行。
 python manage.py migrate
 ```
 
+## サーバログ
+OUTPUT Viewで右上のプルダウンから "IDX" を選択するとサーバログっぽいものが表示される？
+ところどころ "Error" と出力されているのが気になるが・・・。
+
+![output](https://github.com/user-attachments/assets/6feeb867-d2e8-4e04-bffe-d1c97fd801f0)
+
+## 以上
 ここまでスムーズにできていれば以上。
