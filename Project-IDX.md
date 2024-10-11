@@ -41,7 +41,7 @@ IDEっぽいレイアウト、というよりVSCodeライクなレイアウト�
 ![projectidx_workspace](https://github.com/user-attachments/assets/6be76af7-20d4-42fa-a28d-1108a518cce3)
 
 ## もしプレビューウィンドウにログインフォームではなくエラーメッセージなどが出力される場合
-importしたときのmainブランチの状態によってはProject IDX用の設定が含まれていない可能性があり
+importしたときのmainブランチの状態によってはProject IDX用の設定が含まれていない可能性があり  
 WEBアプリの起動に至らない場合がある。  
 その場合は
 
