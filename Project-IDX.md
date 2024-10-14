@@ -51,7 +51,7 @@ WEBアプリの起動に至らない場合がある。
 - https://github.com/k-arakawa-forspec/django_x/blob/feature/project_idx/requirements.txt
 
 2. Terminal ( Ctrl + ` ) を立ち上げて下記コマンドを実行。
-```
+```shell
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -61,7 +61,7 @@ pip install -r requirements.txt
 
 Terminal ( Ctrl + ` ) を立ち上げて migrate を実行。
 
-```
+```shell
 python manage.py migrate
 ```
 
@@ -70,6 +70,40 @@ OUTPUT Viewで右上のプルダウンから "IDX" を選択するとサーバ�
 ところどころ "Error" と出力されているのが気になるが・・・。
 
 ![output](https://github.com/user-attachments/assets/6feeb867-d2e8-4e04-bffe-d1c97fd801f0)
+
+## Terminal の注意点
+Termianl が正常に動作する条件は ↓ のように一番左に `(.venv)` が出力されている状態。
+
+```shell
+(.venv) djangox-3749302:~/django_x{main}$ 
+```
+
+しばらく放置した後に再読み込みした場合などで ↓ のように `(.venv)` が出力されていない状態になることがある。  
+この場合 python manage コマンドなど一部正常に動作しなくなる。
+
+```shell
+djangox-3749302:~/django_x{main}$ 
+djangox-3749302:~/django_x{main}$ python manage.py
+Traceback (most recent call last):
+  File "/home/user/django_x/manage.py", line 11, in main
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+...
+```
+
+こうなった場合は ↓ のコマンドを実行。
+
+```shell
+source /home/user/django_x/.venv/bin/activate
+```
+
+`(.venv)` が出力されている状態 ↓ になる。
+
+```shell
+(.venv) djangox-3749302:~/django_x{main}$ 
+(.venv) djangox-3749302:~/django_x{main}$ python manage.py 
+```
+
 
 ## 以上
 ここまでスムーズにできていれば以上。
