@@ -94,7 +94,7 @@ ModuleNotFoundError: No module named 'django'
 こうなった場合は ↓ のコマンドを実行。
 
 ```shell
-source /home/user/django_x/.venv/bin/activate
+source .venv/bin/activate
 ```
 
 `(.venv)` が出力されている状態 ↓ になる。
