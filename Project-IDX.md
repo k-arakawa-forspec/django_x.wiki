@@ -107,3 +107,53 @@ source .venv/bin/activate
 
 ## 以上
 ここまでスムーズにできていれば以上。
+
+# Project IDX からの git push
+
+初回push時には、自動的にGitHub（要ログイン）に遷移してVS Codeとの連携を確認する画面に遷移するはず。  
+（スクショ忘れた）  
+流れに従えば難しい点はなかったはず。  
+以降のpushは即時に実行可能。
+
+上記手順でpushできていれば問題ないが  
+もし、その後認証を求められるようになった場合には以下の手順を実行する。
+
+## GitHubからアクセストークンを発行し git push 時の認証に使用する
+（参考） https://zenn.dev/b0b/articles/fine-grained-pat-usageb
+
+### 1. GitHubの New fine-grained personal access token ページへ
+https://github.com/settings/personal-access-tokens/new  
+へアクセス。
+
+（上記URLへアクセスできない場合）  
+GitHubのSetting画面  
+https://github.com/settings/profile  
+=>  
+左メニュー下部にある **Developer Settings** をクリック  
+=>  
+**Personal access tokens** を開き **Fine grained tokes** をクリック  
+=>  
+**Generate new token** をクリック。
+
+### 2. New fine-grained personal access token ページ入力
+**Token name**: "Project IDX"
+
+**Expiration**: "90days" もしくは "Custom" で ちょうど1年後の日付(それ以上はvalidation errorになる)
+
+**Repository access**: **Only select repositories** を選択し、さらに xxxx/django_x を選択。
+
+**Permissions**:  
+**Repository permissions** を展開。  
+**Contents** の選択を **Read and write** に変更。
+
+入力したら **Generate token** ボタン押下。  
+次のページでアクセストークンが表示される。
+
+### 3. アクセストークンをコピー
+アクセストークンをコピーして、テキストエディタ等に一旦ペーストしておく。  
+※発行されたアクセストークンを再表示する術はない。
+
+### 4. Project IDXで git push
+push時に求められる認証では  
+『GitHubのアカウント名、パスワードを**入力するのではなく**』  
+コピーしたアクセストークンをペーストすることでpushが通るはず。
