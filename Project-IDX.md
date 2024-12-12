@@ -71,6 +71,58 @@ OUTPUT Viewで右上のプルダウンから "IDX" を選択するとサーバ�
 
 ![output](https://github.com/user-attachments/assets/6feeb867-d2e8-4e04-bffe-d1c97fd801f0)
 
+## デバッグログ
+django_project/settings.py
+でデバッグ用の LOGGING を設定してみた。
+
+モジュール（ファイル）冒頭で
+```
+import logging
+logger = logging.getLogger()
+```
+した上で `logger.debug()` でデバッグログが出力できるはず。
+
+（デバッグログ例）
+
+```
+ from django.views.generic.detail import DetailView as GenericDetailView
+ from accounts.models import User
+ 
++import logging
++logger = logging.getLogger()
++
+ # Create your views here.
+ class DetailView(GenericDetailView):
+   model = User
+@@ -14,6 +17,7 @@ class DetailView(GenericDetailView):
+     # URL中の login_id に紐づくUserインスタンス
+     # (Detailviewの実装によって既に取得されている)
+     user = self.object
++    logger.debug(f'user: {user}')
+```
+
+上述のサーバログで確認できるはず。
+
+（出力例）
+
+```
+2024-12-12T14:50:21Z [web] [DEBUG] user: arakawa - /home/user/django_x/users/views.py:20
+```
+
+クエリのログも大量に出力されているため、邪魔な場合は一時的にクエリログ出力をオフにして。  
+django_project/settings.py
+
+```
+        'django.db.backends': {
+            # Queryログが邪魔な場合は none に切替
+#            'handlers': ['none'],
+            'handlers': ['console'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+```
+
+
 ## Terminal の注意点
 Termianl が正常に動作する条件は ↓ のように一番左に `(.venv)` が出力されている状態。
 
